@@ -76,6 +76,7 @@ async function loadState() {
     data.rpg.character.sex=data.rpg.character.sex==="man"?"man":"woman";
     data.rpg.character.icon=heroClasses[data.rpg.character.classId]?.icon||heroClasses.archer.icon;
   }
+  if(typeof migrateExpansionState==="function")migrateExpansionState();
   renderHome();
 }
 function showToast(message) { toast.textContent=message; toast.classList.add("show"); clearTimeout(showToast.timer); showToast.timer=setTimeout(()=>toast.classList.remove("show"),2600); }
@@ -240,5 +241,5 @@ document.querySelector("#restoreInput").addEventListener("change",async event=>{
 });
 window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;document.querySelector("#installButton").classList.remove("hidden");});
 document.querySelector("#installButton").addEventListener("click",async()=>{if(!deferredInstallPrompt)return showToast("Use o menu do navegador e escolha ‘Adicionar à tela inicial’.");deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;document.querySelector("#installButton").classList.add("hidden");});
-if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("./service-worker.js?v=5").catch(()=>{});
-loadState();
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("./service-worker.js?v=6").catch(()=>{});
+setTimeout(()=>loadState(),0);

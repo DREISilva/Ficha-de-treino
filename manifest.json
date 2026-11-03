@@ -1,7 +1,7 @@
 {
-  "name": "Crônicas da Jornada · Caderno de Treino",
+  "name": "Crônicas da Jornada · Treino e Missões",
   "short_name": "Jornada",
-  "description": "Ficha, personagem e histórico de treino salvos no seu aparelho.",
+  "description": "Ficha de treino, tarefas e aventura RPG salvas no seu aparelho.",
   "lang": "pt-BR",
   "start_url": "./index.html",
   "scope": "./",

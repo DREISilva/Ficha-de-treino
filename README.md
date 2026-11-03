@@ -1,54 +1,33 @@
-# Caderno de Treino
+# Crônicas da Jornada
 
-Aplicativo web pessoal para consultar e editar a ficha A–F, registrar sessões e manter histórico no próprio aparelho.
+App web gratuito, pensado para celular, que reúne ficha de treino, agenda de tarefas e progressão RPG no mesmo aparelho.
 
-## O que está incluído
+## Recursos
 
-- Treinos A–F e exercícios transcritos da imagem enviada, com opção de criar novos treinos.
-- Edição dos treinos e exercícios, variações, séries planejadas, faixa de repetições e observações.
-- Exclusão confirmada de exercícios e missões da ficha; as sessões concluídas permanecem no histórico.
-- Registro de carga e repetições por série, com salvamento automático.
-- Conclusão de sessão, histórico e referência da sessão anterior.
-- Jornada RPG em pixel art com escolha de personagem mulher ou homem, classes Arqueiro, Explorador e Alquimista, progressão até o nível 10 e campanha de missões recorrentes.
-- Exportação e restauração de backup JSON.
-- Interface adaptada ao celular e arquivos preparados para funcionamento offline depois da primeira visita.
+- Treinos A–F, edição de exercícios, séries, repetições e cargas, sessões e histórico.
+- Agenda com tarefas avulsas, recorrentes por dia da semana e hábitos; cada tarefa pode ser editada e excluída.
+- Personagem com gênero mulher ou homem, quatro raças e quatro classes; as pessoas humanas são negras nas artes.
+- Arma e habilidades variam conforme a classe. Habilidades do herói e técnicas inimigas aparecem nos níveis 50, 100 e 150.
+- XP, níveis até 150, moedas, itens, inimigos e mini chefes com recompensas.
+- Sem punição por descanso. Dados locais e controles para exportar/restaurar backup JSON.
+- Interface e arte pixeladas, com cache para uso offline após abrir o app conectado.
 
-## Dados e privacidade
+## Publicar no GitHub Pages
 
-O app não tem conta, servidor de dados nem sincronização. A ficha, o histórico e a jornada RPG ficam no armazenamento local do navegador deste aparelho. O código do site pode ficar público quando hospedado gratuitamente; os registros de treino não são enviados ao repositório. Exporte backups e guarde-os em local seguro.
+Envie o conteúdo desta pasta para a raiz do repositório e habilite **Settings → Pages → Deploy from a branch → main → /(root)**. O Pages gratuito exige um repositório público; o código publicado ficará visível. Seus registros continuam no armazenamento do navegador e não são enviados ao GitHub.
 
-O armazenamento local pode ser apagado se os dados do site forem removidos no navegador ou se houver perda do aparelho. Abrir o mesmo app em outro aparelho não transfere os dados automaticamente.
+Para atualizar o app publicado, substitua os arquivos anteriores pelos arquivos desta pasta, incluindo `assets` e `expansion.js`, e faça o commit. Abra o site novamente no mesmo celular e navegador. A atualização preserva os dados guardados pelo app; não use “limpar dados do site”. Exporte um backup antes de atualizações importantes.
 
-## Como publicar sem pagar com GitHub Pages
+## Dados e limites
 
-A publicação requer uma conta GitHub e um repositório público. Os arquivos deste diretório são o conteúdo a publicar.
+Não há conta, servidor ou sincronização. O progresso existe somente neste aparelho, navegador e endereço do site. Uma instalação em outro aparelho começa separada; use exportar/restaurar backup para transferir dados. Apagar os dados do navegador pode apagar a ficha e o progresso.
 
-1. Crie um repositório público no GitHub, por exemplo `caderno-de-treino`.
-2. Envie todos os arquivos deste diretório para a pasta principal do repositório: `index.html`, `app.js`, `styles.css`, `manifest.json`, `service-worker.js` e `icon.svg`.
-3. No repositório, abra **Settings → Pages**.
-4. Em **Build and deployment**, escolha publicar a partir da branch principal e da pasta `/ (root)`, e salve.
-5. Aguarde a publicação e abra no celular o endereço `https://SEU-USUARIO.github.io/caderno-de-treino/`.
-6. No menu do navegador, escolha **Adicionar à tela inicial** ou **Instalar app**, se essa opção aparecer.
-7. Abra o app uma vez com internet. Depois disso, os arquivos principais ficam disponíveis para uso offline no mesmo navegador.
+O nível máximo foi elevado de 10 para 150. Na primeira abertura desta versão, o XP antigo é convertido proporcionalmente para preservar o avanço relativo; treinos, sessões e histórico são mantidos. As regras de recompensa e a curva de XP estão descritas em `PRD.md`.
 
-O GitHub Pages está disponível gratuitamente para repositórios públicos no plano gratuito do GitHub. O código-fonte publicado será visível a qualquer pessoa. Não coloque dados pessoais ou arquivos de backup dentro do repositório.
+## Arquivos
 
-## Atualizar a versão publicada
+- `index.html`, `styles.css`, `app.js`: estrutura, visual e ficha de treino.
+- `expansion.js`: agenda, tarefas, personagem, RPG e inventário.
+- `assets/rpg/`: retratos, armas, inimigos e habilidades em pixel art.
+- `service-worker.js`, `manifest.json`, `icon.svg`: instalação e cache offline.
 
-Para publicar esta atualização em pixel art, substitua todos os arquivos do app pelos desta pasta, incluindo a pasta `assets`. No GitHub, abra o repositório, escolha **Add file → Upload files**, envie todos os arquivos e a pasta `assets` extraídos do ZIP para a pasta principal e confirme em **Commit changes**.
-
-Depois, abra novamente o endereço do site no mesmo celular e navegador. A atualização troca a versão em cache. Não use “limpar dados do site” nem desinstale o app durante a atualização: os registros de treino e o progresso RPG ficam armazenados localmente no navegador e podem ser apagados se os dados do site forem removidos.
-
-## Observação sobre a ficha inicial
-
-A imagem contém exercícios e variações, mas não contém prescrição de séries e repetições. Esses campos começam em branco para você preencher conforme sua ficha. O app não recomenda séries, repetições nem cargas.
-
-## Campanha RPG
-
-Crie um personagem mulher ou homem e escolha entre Arqueiro, Explorador ou Alquimista. Cada combinação tem um retrato pixelado. O app oferece 10 marcos únicos e uma missão recorrente que reinicia a cada dois treinos concluídos. Cada sessão também concede 20 XP. A progressão chega ao nível 10 após 5.650 XP; em torno de três treinos por semana, a campanha foi calibrada para durar aproximadamente um ano. Não há prazo, perda de XP por descanso nem atualização automática por calendário.
-
-A campanha é salva localmente. O mesmo personagem não sincroniza automaticamente entre aparelhos ou navegadores.
-
-## Remoção de itens da ficha
-
-Para excluir um exercício, abra a missão, escolha **Editar ficha** e use **Excluir exercício** no cartão correspondente. Para apagar um treino, toque em **⌫ Excluir treino** no próprio cartão do mapa ou em **Excluir missão** dentro da edição. O app pede confirmação; o histórico concluído é mantido. Se houver uma sessão em andamento, o aviso explica que ela também será descartada caso a exclusão seja confirmada.
