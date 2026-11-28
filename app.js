@@ -14,23 +14,23 @@ let deferredInstallPrompt = null;
 let saveTimer;
 
 const seedWorkouts = [
-  { id: "A", name: "Push 1", groups: "Peito · Ombros · Tríceps", exercises: [
-    ["Supino reto máquina", "Supino reto livre / halteres"], ["Crossover baixo", "Crucifixo máquina / halteres"], ["Pullover com halteres", "Pullover na polia / máquina"], ["Desenvolvimento máquina articulada", "Desenvolvimento halteres / barra"], ["Elevação lateral na máquina", "Elevação lateral halteres / polia"], ["Tríceps francês na polia", "Tríceps testa barra / halteres"], ["Antebraço supinado", "Rosca punho halteres / barra"], ["Antebraço pronado", "Rosca inversa / barra"]
-  ]},
-  { id: "B", name: "Pull 1", groups: "Costas · Bíceps", exercises: [
-    ["Puxada alta pronada", "Puxada supinada / neutra"], ["T-Bar row", "Remada curvada / cavalinho"], ["Remada baixa triângulo", "Remada baixa pronada / neutra"], ["Pulldown na polia", "Pulldown unilateral / puxador aberto"], ["Rosca Scott na máquina", "Rosca Scott barra / halteres"], ["Rosca martelo com halteres", "Rosca alternada / corda"], ["Antebraço supinado", "Rosca punho halteres / barra"], ["Antebraço pronado", "Rosca inversa / barra"]
-  ]},
-  { id: "C", name: "Legs 1", groups: "Quadríceps · Glúteos", exercises: [
+  { id: "C", name: "Leg 1", groups: "Quadríceps · Glúteos", exercises: [
     ["Cadeira flexora", "Flexora deitado / sentado"], ["Cadeira adutora", "Adutora polia / máquina"], ["Agachamento hack", "Agachamento livre / Smith"], ["Elevação pélvica na máquina", "Hip thrust barra / halteres"], ["Cadeira extensora", "Extensora unilateral / livre"], ["Panturrilha em pé", "Panturrilha sentado / leg press"]
   ]},
+  { id: "A", name: "Push 1", groups: "Peito · Ombros · Tríceps", exercises: [
+    ["Supino reto máquina", "Supino reto livre / halteres"], ["Crossover baixo", "Crucifixo máquina / halteres"], ["Pullover com halteres", "Pullover na polia / máquina"], ["Desenvolvimento máquina articulada", "Desenvolvimento halteres / barra"], ["Elevação lateral na máquina", "Elevação lateral halteres / polia"], ["Tríceps francês na polia", "Tríceps testa barra / halteres"], ["Antebraço", ""]
+  ]},
+  { id: "B", name: "Pull 1", groups: "Costas · Bíceps", exercises: [
+    ["Puxada alta pronada", "Puxada supinada / neutra"], ["Remada articulada pronada", "Remada curvada / cavalinho"], ["Remada baixa triângulo", "Remada baixa pronada / neutra"], ["Pulldown na polia", "Pulldown unilateral / puxador aberto"], ["Rosca Scott na máquina", "Rosca Scott barra / halteres"], ["Rosca martelo com halteres", "Rosca alternada / corda"], ["Antebraço supinado", "Rosca punho halteres / barra"], ["Antebraço pronado", "Rosca inversa / barra"]
+  ]},
   { id: "D", name: "Push 2", groups: "Peito · Ombros · Tríceps", exercises: [
-    ["Supino inclinado na máquina", "Supino inclinado halteres / barra"], ["Paralelas na máquina", "Dips livre / push-up"], ["Voador", "Crucifixo polia / halteres"], ["Elevação frontal na polia", "Elevação frontal halteres / barra"], ["Elevação lateral com halteres", "Elevação lateral polia / máquina"], ["Tríceps de costas para a polia", "Tríceps corda / testa barra"], ["Antebraço supinado", "Rosca punho halteres / barra"], ["Antebraço pronado", "Rosca inversa / barra"]
+    ["Supino inclinado na máquina", "Supino inclinado halteres / barra"], ["Supino declinado na máquina", "Dips livre / push-up"], ["Voador", "Crucifixo polia / halteres"], ["Elevação frontal na polia", "Elevação frontal halteres / barra"], ["Elevação lateral com halteres", "Elevação lateral polia / máquina"], ["Tríceps de costas para a polia", "Tríceps corda / testa barra"], ["Antebraço", ""]
   ]},
   { id: "E", name: "Pull 2", groups: "Costas · Bíceps", exercises: [
     ["Remada articulada pronada", "Remada articulada neutra / máquina"], ["Puxador pela frente com triângulo", "Puxada neutra / supinada"], ["Remada baixa unilateral neutra", "Remada unilateral livre / polia"], ["Barra fixa pronada", "Barra fixa supinada / puxador"], ["Rosca bayesiana", "Rosca alternada / Scott"], ["Rosca inversa na polia", "Rosca inversa barra / halteres"], ["Antebraço supinado", "Rosca punho halteres / barra"], ["Antebraço pronado", "Rosca inversa / barra"]
   ]},
-  { id: "F", name: "Legs 2", groups: "Posteriores · Glúteos", exercises: [
-    ["Stiff com barra livre", "Stiff halteres / Smith"], ["Leg press 45°", "Leg press horizontal / hack"], ["Panturrilha no leg press 45°", "Panturrilha em pé / sentado"], ["Mesa flexora", "Flexora deitado / sentado"], ["Abdutora 45°", "Abdutora polia / máquina"], ["Cadeira extensora", "Extensora unilateral / livre"]
+  { id: "F", name: "Leg 2", groups: "Posteriores · Glúteos", exercises: [
+    ["Stiff com barra livre", "Stiff halteres / Smith"], ["Leg press 45°", "Leg press horizontal / hack"], ["Panturrilha no leg horizontal", "Panturrilha em pé / sentado"], ["Mesa flexora", "Flexora deitado / sentado"], ["Abdutora 45°", "Abdutora polia / máquina"], ["Cadeira extensora", "Extensora unilateral / livre"]
   ]}
 ].map(workout => ({ ...workout, exercises: workout.exercises.map((item,index) => ({
   id:`${workout.id}-${index+1}`, name:item[0], variation:item[1], notes:"", plannedSets:"", repTarget:""
@@ -65,6 +65,7 @@ function scheduleSave() { clearTimeout(saveTimer); saveStatus.textContent="Alter
 async function loadState() {
   try { data=await readStoredState(); if(!data)data=JSON.parse(localStorage.getItem(DB_NAME)||"null"); } catch { try { data=JSON.parse(localStorage.getItem(DB_NAME)||"null"); } catch { data=null; } }
   if(!data||!Array.isArray(data.workouts)||!Array.isArray(data.sessions)) { data={workouts:JSON.parse(JSON.stringify(seedWorkouts)),sessions:[],version:2}; await saveState(); }
+  if((data.workoutPlanVersion||0)<7){migrateWorkoutPlan();data.workoutPlanVersion=7;await saveState();}
   if(!data.rpg)data.rpg={character:null,xp:0,claimedMissions:[]};
   if(!Array.isArray(data.rpg.claimedMissions))data.rpg.claimedMissions=[];
   if(!Number.isFinite(data.rpg.xp))data.rpg.xp=0;
@@ -78,6 +79,34 @@ async function loadState() {
   }
   if(typeof migrateExpansionState==="function")migrateExpansionState();
   renderHome();
+}
+function migrateWorkoutPlan(){
+  const order={C:0,A:1,B:2,F:3,D:4,E:5};
+  const replacements={"B-2":"Remada articulada pronada","D-2":"Supino declinado na máquina","F-3":"Panturrilha no leg horizontal"};
+  for(const workout of data.workouts){
+    const defaults=seedWorkouts.find(item=>item.id===workout.id);if(!defaults)continue;
+    if(workout.id==="C"&&workout.name==="Legs 1")workout.name="Leg 1";if(workout.id==="F"&&workout.name==="Legs 2")workout.name="Leg 2";
+    for(const exercise of workout.exercises){if(replacements[exercise.id])exercise.name=replacements[exercise.id];}
+    if(workout.id==="A"||workout.id==="D"){
+      const forearms=workout.exercises.filter(ex=>/^antebraço/i.test(ex.name||""));
+      if(forearms.length){forearms[0].name="Antebraço";forearms[0].variation="";workout.exercises=workout.exercises.filter(ex=>ex===forearms[0]||!forearms.includes(ex));}
+      else workout.exercises.push({...defaults.exercises.at(-1)});
+    }
+  }
+  data.workouts.sort((a,b)=>(order[a.id]??99)-(order[b.id]??99));
+  for(const session of data.sessions){
+    if(session.status!=="inProgress")continue;
+    const workout=data.workouts.find(item=>item.id===session.workoutId);if(!workout)continue;
+    const plannedIds=new Set(workout.exercises.map(ex=>ex.id));
+    for(const ex of session.exercises){const planned=workout.exercises.find(item=>item.id===ex.exerciseId);if(planned)ex.name=planned.name;}
+    let keptForearm=false;
+    session.exercises=session.exercises.filter(ex=>{
+      if("AD".includes(session.workoutId)&&/^antebraço/i.test(ex.name||"")){if(keptForearm)return false;keptForearm=true;}
+      return !plannedIds.size||plannedIds.has(ex.exerciseId)||!/^antebraço/i.test(ex.name||"");
+    });
+    const rank=new Map(workout.exercises.map((ex,index)=>[ex.id,index]));
+    session.exercises.sort((a,b)=>(rank.get(a.exerciseId)??99)-(rank.get(b.exerciseId)??99));
+  }
 }
 function showToast(message) { toast.textContent=message; toast.classList.add("show"); clearTimeout(showToast.timer); showToast.timer=setTimeout(()=>toast.classList.remove("show"),2600); }
 function setView(view) {
@@ -121,7 +150,7 @@ function renderJourney(){
   const character=data.rpg.character;
   if(!character||rpgEditMode){const edit=!!character;const sex=character?.sex||"woman";const classId=character?.classId||"archer";appView.innerHTML=`<section class="journey-intro"><div class="eyebrow">${edit?"SUA FICHA DE AVENTURA":"SUA CAMPANHA COMEÇA AGORA"}</div><h1>${edit?"Personalize seu personagem":"Crie seu personagem"}</h1><p>Escolha o sexo, uma classe e um nome. Sua personagem ou seu personagem evolui com cada treino concluído.</p><div class="journey-art" aria-hidden="true"><span>✦</span><span>🎲</span><span>✦</span></div></section>${edit?`<button class="back-button" type="button" data-action="cancel-character-edit">← Voltar à jornada</button>`:""}<form class="character-form" id="characterForm"><label class="field-label">Nome do personagem<input name="characterName" maxlength="24" required placeholder="Ex.: Davi, o Incansável" value="${escapeHtml(character?.name||"")}"></label><fieldset class="sex-picker"><legend>Sexo do personagem</legend><div class="sex-options"><label><input type="radio" name="heroSex" value="woman" ${sex==="woman"?"checked":""}><span>♀ Mulher</span></label><label><input type="radio" name="heroSex" value="man" ${sex==="man"?"checked":""}><span>♂ Homem</span></label></div></fieldset><fieldset class="class-picker"><legend>Escolha sua classe</legend><div class="class-options">${renderClassOptions(classId,sex)}</div></fieldset><button class="button journey-create" type="submit">${edit?"Salvar personagem":"Criar personagem"}</button><p class="local-note">Personagem, XP e missões ficam salvos neste aparelho.</p></form>`;return;}
   const info=levelInfo(data.rpg.xp);const archetype=heroClasses[character.classId]||heroClasses.archer;
-  appView.innerHTML=`<section class="hero-panel"><div class="hero-spark hero-spark-one">✦</div><div class="hero-spark hero-spark-two">✧</div><div class="hero-topline"><span class="eyebrow">SUA JORNADA · ${archetype.icon} ${archetype.name.toUpperCase()}</span><button class="hero-edit" type="button" data-action="edit-character">Editar</button></div><div class="hero-character"><img class="hero-avatar-image" src="${getClassImage(character)}" alt="${archetype.name}, ${character.sex==="woman"?"mulher":"homem"} em pixel art"><div><h1>${escapeHtml(character.name)}</h1><p>${archetype.name} · ${character.sex==="woman"?"Mulher":"Homem"} · Nível ${info.level}</p></div></div><div class="xp-row"><span>Experiência</span><strong>${data.rpg.xp} XP</strong></div><div class="xp-track"><span style="width:${info.percent}%"></span></div><small class="xp-caption">${info.maxed?"Nível máximo alcançado · campanha completa":`${info.into}/${info.needed} XP nesta etapa · ${info.needed-info.into} XP para o próximo nível`}</small></section><div class="journey-rules"><span>⚑</span><p>Cada treino concluído dá <strong>20 XP</strong>. A cada dois treinos, a missão recorrente concede mais <strong>20 XP</strong>. Marcos de campanha dão recompensas extras. Descansar não tira pontos.</p></div><div class="section-heading quest-heading"><div><h2>Quadro de missões</h2><span class="muted" style="font-size:12px">${data.rpg.claimedMissions.length} de ${questBook.length} marcos únicos concluídos · ${data.rpg.repeatableCycles} ciclos recorrentes</span></div></div><div class="quest-list">${questBook.map(quest=>{const progress=questProgress(quest);const claimed=data.rpg.claimedMissions.includes(quest.id);return `<article class="quest-card ${claimed?"quest-done":""}"><div class="quest-icon">${claimed?"✓":"⚑"}</div><div class="quest-content"><div class="quest-title-row"><h3>${escapeHtml(quest.title)}</h3><span class="quest-reward">+${quest.reward} XP</span></div><p>${escapeHtml(quest.description)}</p><div class="quest-progress-row"><div class="quest-track"><span style="width:${Math.round(progress/quest.target*100)}%"></span></div><small>${progress}/${quest.target}</small></div></div></article>`;}).join("")}<article class="quest-card quest-repeatable"><div class="quest-icon">♻</div><div class="quest-content"><div class="quest-title-row"><h3>${repeatableQuest.title}</h3><span class="quest-reward">+${repeatableQuest.reward} XP · repetível</span></div><p>${repeatableQuest.description}</p><div class="quest-progress-row"><div class="quest-track"><span style="width:${Math.round(data.rpg.repeatableProgress/repeatableQuest.target*100)}%"></span></div><small>${data.rpg.repeatableProgress}/${repeatableQuest.target}</small></div></div></article></div><p class="local-note">Campanha sem prazo: o progresso continua neste aparelho, mesmo depois de pausas.</p>`;
+  appView.innerHTML=`<section class="hero-panel"><div class="hero-spark hero-spark-one">✦</div><div class="hero-spark hero-spark-two">✧</div><div class="hero-topline"><span class="eyebrow">SUA JORNADA · ${archetype.icon} ${archetype.name.toUpperCase()}</span><button class="hero-edit" type="button" data-action="edit-character">Editar</button></div><div class="hero-character"><img class="hero-avatar-image" src="${getClassImage(character)}" alt="${archetype.name}, ${character.sex==="woman"?"mulher":"homem"} em pixel art"><div><h1>${escapeHtml(character.name)}</h1><p>${archetype.name} · ${character.sex==="woman"?"Mulher":"Homem"} · Nível ${info.level}</p></div></div><div class="xp-row"><span>Experiência</span><strong>${data.rpg.xp} XP</strong></div><div class="xp-track"><span style="width:${info.percent}%"></span></div><small class="xp-caption">${info.maxed?"Nível máximo alcançado · campanha completa":`${info.into}/${info.needed} XP nesta etapa · ${info.needed-info.into} XP para o próximo nível`}</small></section><div class="journey-rules"><span>⚑</span><p>Cada exercício concluído concede <strong>5 XP e 1 moeda</strong>. O encerramento da sessão apenas salva seus registros. Descansar não tira pontos.</p></div><div class="section-heading quest-heading"><div><h2>Quadro de missões</h2><span class="muted" style="font-size:12px">${data.rpg.claimedMissions.length} de ${questBook.length} marcos únicos concluídos · ${data.rpg.repeatableCycles} ciclos recorrentes</span></div></div><div class="quest-list">${questBook.map(quest=>{const progress=questProgress(quest);const claimed=data.rpg.claimedMissions.includes(quest.id);return `<article class="quest-card ${claimed?"quest-done":""}"><div class="quest-icon">${claimed?"✓":"⚑"}</div><div class="quest-content"><div class="quest-title-row"><h3>${escapeHtml(quest.title)}</h3><span class="quest-reward">+${quest.reward} XP</span></div><p>${escapeHtml(quest.description)}</p><div class="quest-progress-row"><div class="quest-track"><span style="width:${Math.round(progress/quest.target*100)}%"></span></div><small>${progress}/${quest.target}</small></div></div></article>`;}).join("")}<article class="quest-card quest-repeatable"><div class="quest-icon">♻</div><div class="quest-content"><div class="quest-title-row"><h3>${repeatableQuest.title}</h3><span class="quest-reward">+${repeatableQuest.reward} XP · repetível</span></div><p>${repeatableQuest.description}</p><div class="quest-progress-row"><div class="quest-track"><span style="width:${Math.round(data.rpg.repeatableProgress/repeatableQuest.target*100)}%"></span></div><small>${data.rpg.repeatableProgress}/${repeatableQuest.target}</small></div></div></article></div><p class="local-note">Campanha sem prazo: o progresso continua neste aparelho, mesmo depois de pausas.</p>`;
 }
 
 function renderHome() {
@@ -167,8 +196,8 @@ function renderSession(sessionId) {
     <div>${session.exercises.map((exercise,index)=>{const prevSets=previousExercise(previous,exercise.exerciseId,exercise.name);const lastLine=prevSets?prevSets.map((set,i)=>`S${i+1}: ${set.load?`${escapeHtml(set.load)} kg`:"—"} × ${set.reps?escapeHtml(set.reps):"—"}`).join(" · "):"Sem registro anterior";return `<article class="session-exercise"><div class="exercise-head"><span class="exercise-number">${String(index+1).padStart(2,"0")}</span><div class="exercise-title-wrap"><h3>${escapeHtml(exercise.name)}</h3>${exercise.variation?`<div class="muted" style="font-size:12px;margin-top:4px">${escapeHtml(exercise.variation)}</div>`:""}</div></div>${exercise.notes?`<p class="exercise-note" style="margin-left:0">${escapeHtml(exercise.notes)}</p>`:""}${exercise.plannedSets||exercise.repTarget?`<div class="plan-chip" style="margin-left:0">Planejado: ${exercise.plannedSets?`${escapeHtml(exercise.plannedSets)} séries`:"séries a definir"}${exercise.repTarget?` · ${escapeHtml(exercise.repTarget)} repetições`:""}</div>`:""}<div class="previous-line">Anterior${previous?` · ${escapeHtml(formatDate(previous.date))}`:""}: ${lastLine}</div>
       ${exercise.sets.length?`<div class="set-header"><span>Série</span><span>Carga (kg)</span><span>Repetições</span><span></span></div>`:`<p class="muted" style="font-size:12px">Adicione as séries realizadas.</p>`}
       ${exercise.sets.map((set,setIndex)=>`<div class="set-row"><span class="set-index">${setIndex+1}</span><input type="number" inputmode="decimal" step="0.1" min="0" aria-label="${escapeHtml(exercise.name)} série ${setIndex+1} carga em kg" placeholder="kg" value="${escapeHtml(set.load)}" data-set-field="load" data-session="${escapeHtml(session.id)}" data-exercise="${escapeHtml(exercise.exerciseId)}" data-set-index="${setIndex}"><input type="number" inputmode="numeric" step="1" min="0" aria-label="${escapeHtml(exercise.name)} série ${setIndex+1} repetições" placeholder="reps" value="${escapeHtml(set.reps)}" data-set-field="reps" data-session="${escapeHtml(session.id)}" data-exercise="${escapeHtml(exercise.exerciseId)}" data-set-index="${setIndex}"><button class="icon-button" type="button" aria-label="Remover série ${setIndex+1}" data-action="remove-set" data-session="${escapeHtml(session.id)}" data-exercise="${escapeHtml(exercise.exerciseId)}" data-set-index="${setIndex}">×</button></div>`).join("")}
-      <button class="button button-secondary button-small" style="margin-top:5px" type="button" data-action="add-set" data-session="${escapeHtml(session.id)}" data-exercise="${escapeHtml(exercise.exerciseId)}">+ Adicionar série</button></article>`;}).join("")}</div>
-    <div class="session-actions"><button class="button" type="button" data-action="finish-session" data-session="${escapeHtml(session.id)}">Concluir treino</button></div>`;
+      <button class="button button-secondary button-small" style="margin-top:5px" type="button" data-action="add-set" data-session="${escapeHtml(session.id)}" data-exercise="${escapeHtml(exercise.exerciseId)}">+ Adicionar série</button>${exercise.completed?`<span class="exercise-complete-label">Exercício concluído ✓</span>`:`<button class="button button-complete-exercise button-small" type="button" data-action="complete-exercise" data-session="${escapeHtml(session.id)}" data-exercise="${escapeHtml(exercise.exerciseId)}">Concluir exercício · +5 XP</button>`}</article>`;}).join("")}</div>
+    <div class="session-actions"><button class="button" type="button" data-action="finish-session" data-session="${escapeHtml(session.id)}">Encerrar sessão</button></div>`;
 }
 function renderHistory() {
   currentWorkoutId=null;currentView="history";editMode=false;mainNav.classList.remove("hidden");
@@ -217,8 +246,14 @@ appView.addEventListener("click",async event=>{
   }
   if(action==="resume-session")return renderSession(button.dataset.session);
   if(action==="finish-session"){
-    const session=findSession(button.dataset.session);if(!session)return;if(!session.date)return showToast("Escolha a data do treino antes de concluir.");
-    session.status="completed";session.completedAt=new Date().toISOString();const reward=awardJourneyXp(session);await saveState();if(reward){let message=`Treino concluído: +${reward.earned} XP.`;if(reward.unlocked.length)message+=` Missão concluída: ${reward.unlocked.join(", ")}.`;if(reward.newLevel>reward.oldLevel)message+=` Nível ${reward.newLevel}!`;showToast(message);}else showToast("Treino concluído e salvo no histórico.");return renderWorkout(session.workoutId);
+    const session=findSession(button.dataset.session);if(!session)return;if(!session.date)return showToast("Escolha a data do treino antes de encerrar.");
+    session.status="completed";session.completedAt=new Date().toISOString();await saveState();showToast("Sessão encerrada e salva no histórico.");return renderWorkout(session.workoutId);
+  }
+  if(action==="complete-exercise"){
+    const session=findSession(button.dataset.session);const exercise=session?.exercises.find(item=>item.exerciseId===button.dataset.exercise);if(!session||!exercise||exercise.completed)return;
+    exercise.completed=true;exercise.completedAt=new Date().toISOString();let message="Exercício concluído e registrado.";
+    if(data.rpg?.character){const reward=awardActivity(5,1,8);message=`Exercício concluído: +5 XP e 1 moeda.`;if(reward.before<reward.after)message+=` Nível ${reward.after}!`;if(reward.bossMessage)message+=` ${reward.bossMessage}`;}
+    await saveState();renderSession(session.id);showToast(message);return;
   }
   if(action==="add-set"){const session=findSession(button.dataset.session);const exercise=session?.exercises.find(item=>item.exerciseId===button.dataset.exercise);if(exercise&&exercise.sets.length<30){exercise.sets.push({load:"",reps:""});await saveState();renderSession(session.id);}return;}
   if(action==="remove-set"){const session=findSession(button.dataset.session);const exercise=session?.exercises.find(item=>item.exerciseId===button.dataset.exercise);if(exercise){exercise.sets.splice(Number(button.dataset.setIndex),1);await saveState();renderSession(session.id);}return;}
@@ -241,5 +276,5 @@ document.querySelector("#restoreInput").addEventListener("change",async event=>{
 });
 window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;document.querySelector("#installButton").classList.remove("hidden");});
 document.querySelector("#installButton").addEventListener("click",async()=>{if(!deferredInstallPrompt)return showToast("Use o menu do navegador e escolha ‘Adicionar à tela inicial’.");deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;document.querySelector("#installButton").classList.add("hidden");});
-if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("./service-worker.js?v=6").catch(()=>{});
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("./service-worker.js?v=7").catch(()=>{});
 setTimeout(()=>loadState(),0);

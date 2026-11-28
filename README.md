@@ -4,7 +4,8 @@ App web gratuito, pensado para celular, que reúne ficha de treino, agenda de ta
 
 ## Recursos
 
-- Treinos A–F, edição de exercícios, séries, repetições e cargas, sessões e histórico.
+- Treinos na ordem Leg 1, Push 1, Pull 1, Leg 2, Push 2 e Pull 2; edição de exercícios, séries, repetições e cargas, sessões e histórico.
+- Conclusão individual de cada exercício concede XP e moedas; encerrar a sessão apenas salva o registro no histórico.
 - Agenda com tarefas avulsas, recorrentes por dia da semana e hábitos; cada tarefa pode ser editada e excluída.
 - Personagem com gênero mulher ou homem, quatro raças e quatro classes; as pessoas humanas são negras nas artes.
 - Arma e habilidades variam conforme a classe. Habilidades do herói e técnicas inimigas aparecem nos níveis 50, 100 e 150.

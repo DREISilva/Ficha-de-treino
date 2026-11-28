@@ -70,7 +70,7 @@ O inventário e os itens disponíveis acompanham a classe do personagem. As habi
 
 - O limite planejado do personagem é o **nível 150**, substituindo a progressão curta de nível 10 da versão RPG anterior.
 - Curva proposta: para avançar do nível `L` ao próximo, exigir `arredondar(35 + 0,4 × (L - 1))` XP. O total fica em torno de 9.625 XP para alcançar o nível 150.
-- Referência de ritmo: duas tarefas médias por dia (10 XP cada) e três treinos por semana (20 XP cada) dão cerca de 200 XP por semana, chegando ao nível 150 em aproximadamente 48 semanas. Com menos atividades, a progressão demora mais; não há prazo nem penalidade.
+- Referência de ritmo atualizada: cada exercício marcado como concluído concede 5 XP e 1 moeda. O botão de encerrar sessão salva o histórico e não concede XP. Tarefas também podem conceder XP; não há prazo nem penalidade por descanso.
 - Cada classe terá três habilidades desbloqueadas nos níveis **50, 100 e 150**.
 - As habilidades terão ícones próprios, relacionados visualmente à classe e com maior impacto visual em cada marco.
 - Os nomes/ícones abaixo são propostas iniciais; os marcos 50/100/150 são fixos:
@@ -94,7 +94,7 @@ O inventário e os itens disponíveis acompanham a classe do personagem. As habi
 
 ## 9. Recompensas e inventário
 
-- XP e moedas propostos por ocorrência concluída: tarefa leve 5 XP/1 moeda; média 10 XP/2 moedas; importante 15 XP/3 moedas; treino concluído 20 XP/3 moedas.
+- XP e moedas por ocorrência concluída: exercício 5 XP/1 moeda; tarefa leve 5 XP/1 moeda; média 10 XP/2 moedas; importante 15 XP/3 moedas. Encerrar uma sessão de treino não concede uma recompensa adicional.
 - Cada ocorrência concede a recompensa uma única vez. Uma tarefa recorrente pode premiar novamente na próxima ocorrência programada; marcar o mesmo hábito várias vezes no mesmo dia não multiplica a recompensa.
 - Moedas podem comprar recompensas internas ao jogo, itens e equipamentos disponíveis para a classe.
 - Armas base por classe: cajado, arco e flecha, espada e adaga.
