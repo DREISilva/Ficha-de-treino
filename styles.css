@@ -115,4 +115,14 @@ body{background-color:#e9e0ca;background-image:radial-gradient(#75664217 1px,tra
 .journey-intro{padding:17px;border:2px solid #c9ae62;background:#332b40;color:#f4ecd9;box-shadow:4px 4px 0 #211e2c}.journey-intro h1{margin:7px 0;font-family:Georgia,serif}.journey-intro p{color:#ddd2bb;font-size:12px;line-height:1.5}
 @media(max-width:380px){.nav-button{font-size:9px;gap:1px}.nav-button>span{font-size:12px}.race-options{gap:4px}.race-card{min-height:122px}.race-preview{width:59px;height:59px}.class-options-four{gap:4px}.class-card strong{font-size:10px}.task-card{gap:6px;padding:8px}.task-title-row{display:block}.task-difficulty{display:block;margin-top:2px}.skill-grid,.bestiary-grid,.inventory-grid{gap:5px}}
 .task-edit{width:29px;height:27px;border:1px solid #b6a36c;border-radius:4px;background:#f8f0d9;color:#65502e}
+.load-prescription{display:grid;gap:8px;margin:12px 0 0 41px;padding:11px;border:1px solid #ded1ed;border-radius:4px;background:linear-gradient(145deg,#fbf8ff,#f5f0fa);color:#40334f;font-size:12px;line-height:1.45;box-shadow:2px 2px 0 #312b421f}
+.prescription-step{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:baseline}
+.prescription-label{font-weight:800;color:#66528a}
+.prescription-detail{font-weight:600}
+.prescription-step.prescription-valid{padding-top:8px;border-top:1px solid #e2d8eb}
+.prescription-valid .prescription-label{color:#755511}
+.prescription-note{margin:1px 0 0;color:#71697b;font-size:11px;line-height:1.4}
+.session-exercise .load-prescription{margin-left:0}
+.session-log-hint{margin:9px 0;color:#706d80;font-size:12px;line-height:1.45}
+@media(max-width:380px){.load-prescription{margin-left:0;padding:10px}.prescription-step{grid-template-columns:84px 1fr;gap:6px}}
 .button-complete-exercise{display:block;width:100%;margin-top:9px;border:1px solid #766038;background:#3e6447;color:#fff}.button-complete-exercise:hover{background:#31543a}.exercise-complete-label{display:block;margin-top:10px;padding:9px 10px;border:1px solid #8da77c;background:#edf5e8;color:#31543a;text-align:center;font-size:12px;font-weight:800}

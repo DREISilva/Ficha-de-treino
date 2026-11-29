@@ -28,7 +28,7 @@ O app será pensado para celular, sem mensalidade, conta ou servidor próprio. O
 
 ## 4. Áreas principais
 
-1. **Ficha:** treinos A–F, exercícios, variações, séries, repetições, carga e observações.
+1. **Ficha:** missões Leg, Push e Pull; exercícios com aquecimento progressivo (20% × 3 × 15; 40% × 1 × 10; 60% × 1 × 8; 80% × 1 × 6), séries válidas (100% da carga de trabalho, 2–3 × 6–10), registro manual de séries, carga, repetições e observações.
 2. **Agenda:** tarefas avulsas, tarefas recorrentes e hábitos, com visualização de hoje e próximos dias.
 3. **Jornada:** personagem, nível, XP, moedas, missões e inimigos.
 4. **Inventário:** armas, itens e habilidades compatíveis com a classe escolhida.

@@ -4,7 +4,7 @@ App web gratuito, pensado para celular, que reúne ficha de treino, agenda de ta
 
 ## Recursos
 
-- Treinos na ordem Leg 1, Push 1, Pull 1, Leg 2, Push 2 e Pull 2, com missões numeradas de 01 a 06; edição de exercícios, séries, repetições e cargas, sessões e histórico.
+- Treinos na ordem Leg 1, Push 1, Pull 1, Leg 2, Push 2 e Pull 2, com missões numeradas de 01 a 06. Cada exercício mostra o esquema de aquecimento, preparação e séries válidas; as sessões registram carga e repetições realizadas.
 - Conclusão individual de cada exercício concede XP e moedas; encerrar a sessão apenas salva o registro no histórico.
 - Agenda com tarefas avulsas, recorrentes por dia da semana e hábitos; cada tarefa pode ser editada e excluída.
 - Personagem com gênero mulher ou homem, quatro raças e quatro classes; as pessoas humanas são negras nas artes.
@@ -12,6 +12,14 @@ App web gratuito, pensado para celular, que reúne ficha de treino, agenda de ta
 - XP, níveis até 150, moedas, itens, inimigos e mini chefes com recompensas.
 - Sem punição por descanso. Dados locais e controles para exportar/restaurar backup JSON.
 - Interface e arte pixeladas, com cache para uso offline após abrir o app conectado.
+
+## Prescrição por exercício
+
+- Aquecimento: 20% da carga de trabalho, 3 séries de 15 repetições.
+- Preparação: 40% × 1 × 10; 60% × 1 × 8; 80% × 1 × 6.
+- Séries válidas: 100% da carga de trabalho, 2 a 3 séries de 6 a 10 repetições.
+
+Os percentuais usam como referência a carga escolhida para as séries válidas, não o máximo de uma repetição.
 
 ## Publicar no GitHub Pages
 
