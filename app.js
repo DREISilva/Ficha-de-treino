@@ -123,7 +123,6 @@ function renderLoadPrescription(){
     <div class="prescription-step"><span class="prescription-label">Aquecimento</span><span class="prescription-detail">20% da carga de trabalho · 3 × 15</span></div>
     <div class="prescription-step"><span class="prescription-label">Preparação</span><span class="prescription-detail">40% · 1 × 10 <span aria-hidden="true">→</span> 60% · 1 × 8 <span aria-hidden="true">→</span> 80% · 1 × 6</span></div>
     <div class="prescription-step prescription-valid"><span class="prescription-label">Séries válidas</span><span class="prescription-detail">100% da carga de trabalho · 2 a 3 × 6 a 10</span></div>
-    <p class="prescription-note">Formato: séries × repetições. Percentuais relativos à carga escolhida para as séries válidas, não ao seu máximo de uma repetição.</p>
   </section>`;
 }
 
