@@ -1,5 +1,5 @@
-const CACHE_NAME = "cronicas-jornada-v10";
-const APP_FILES = ["./", "./index.html", "./styles.css?v=10", "./app.js?v=10", "./expansion.js?v=10", "./manifest.json", "./icon.svg", "./assets/class-archer-woman.jpg", "./assets/class-archer-man.jpg", "./assets/class-explorer-woman.jpg", "./assets/class-explorer-man.jpg", "./assets/class-alchemist-woman.jpg", "./assets/class-alchemist-man.jpg", "./assets/workout-push.jpg", "./assets/workout-pull.jpg", "./assets/workout-legs.jpg", "./assets/rpg/portraits.png", "./assets/rpg/items-enemies.png", "./assets/rpg/class-skills.png"];
+const CACHE_NAME = "cronicas-jornada-v11";
+const APP_FILES = ["./", "./index.html", "./styles.css?v=11", "./app.js?v=11", "./expansion.js?v=11", "./manifest.json", "./icon.svg", "./assets/class-archer-woman.jpg", "./assets/class-archer-man.jpg", "./assets/class-explorer-woman.jpg", "./assets/class-explorer-man.jpg", "./assets/class-alchemist-woman.jpg", "./assets/class-alchemist-man.jpg", "./assets/workout-push.jpg", "./assets/workout-pull.jpg", "./assets/workout-legs.jpg", "./assets/rpg/portraits.png", "./assets/rpg/items-enemies.png", "./assets/rpg/class-skills.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)).then(() => self.skipWaiting()));
 });
